@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動態 AVL 視覺化 (完整版)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .highlight .circle {
+            background-color: #f1c40f !important; 
+            box-shadow: 0 0 15px #f1c40f;
+            transform: scale(1.1);
+        }
+        .controls {
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 150px;
+        }
+        .btn-delete {
+            background-color: #e67e22;
+        }
+        .btn-delete:hover {
+            background-color: #d35400;
+        }
+        .btn-clear {
+            background-color: #e74c3c;
+        }
+        .btn-clear:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AVL Tree 視覺化 (支援插入、刪除、邊界限制)</h1>
+        
+    <div class="controls">
+        <input type="number" id="node-val" placeholder="輸入數字 (例: 50)">
+        <button onclick="handleAction('insert')">插入節點</button>
+        <button onclick="handleAction('delete')" class="btn-delete">刪除節點</button>
+        <button onclick="clearTree()" class="btn-clear">清空畫布</button>
+    </div>
+    
+    <div id="status-text">請輸入數字並選擇操作</div>
+
+    <div id="canvas">
+        <svg id="svg-canvas"></svg>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
